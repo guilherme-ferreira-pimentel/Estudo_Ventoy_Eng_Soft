@@ -14,9 +14,6 @@ Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/
 
 <p align="centro">
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/3ebe4821-3d83-412e-b696-74c420c86421" />
-<br>
-<strong>Fonte:</strong> Elaborado pelos autores, 2026.
-
 </p>
 
 
