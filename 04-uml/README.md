@@ -12,7 +12,12 @@ O diagrama representa a integração entre o sistema Ventoy e o Sistema Operacio
 
 Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/Ventoy2Disk/DiskService.c, linhas 46 a 57**), que demonstra que o instalador não realiza diretamente as operações sobre o dispositivo, mas utiliza interfaces nativas disponibilizadas pelo Sistema Operacional. No Windows, por exemplo, é utilizada a função DISK_CleanDisk para receber o identificador da unidade e atribui a limpeza das partições internas do próprio Windowns.
 
-<img width="606" height="323" alt="image" src="https://github.com/user-attachments/assets/3ebe4821-3d83-412e-b696-74c420c86421" />
+<p align="centro">
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/3ebe4821-3d83-412e-b696-74c420c86421" />
+<br>
+<strong>Fonte:</strong> Elaborado pelos autores, 2026.
+
+</p>
 
 
 
