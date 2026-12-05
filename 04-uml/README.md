@@ -20,5 +20,7 @@ Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/
 
 ## Diagrama de Pacote
 <p align="center">
-<img width="850" height="504" alt="image" src="https://github.com/user-attachments/assets/4a3fee2d-fdda-4a49-b1cd-4bc2b7feb502" />
+<img width="600" height="350" alt="diag2-pacotes" src="https://github.com/user-attachments/assets/c74e17d1-faea-49ce-b45d-1a490579d54e" />
+<br>
+  <strong>Fonte:</strong> Elaborado pelos autores, 2026.
 </p>
