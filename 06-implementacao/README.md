@@ -1,4 +1,4 @@
-# 06 - Implementação Experimental
+# 6. Implementação Experimental
 
 ## 1. Repositório da Intervenção e Fluxo Git
 A intervenção prática foi desenvolvida em um fork próprio do projeto **Ventoy** (`v1.1.18`), seguindo o fluxo de versionamento colaborativo exigido:
