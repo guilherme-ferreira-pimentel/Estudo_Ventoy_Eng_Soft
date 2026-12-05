@@ -1,4 +1,4 @@
-# 5. UML e Compreensão do Sistema
+# 4. UML e Compreensão do Sistema
 
 ## Diagrama de Contexto 
 <p align="center">
@@ -10,13 +10,11 @@
 
 O diagrama representa a integração entre o sistema Ventoy e o Sistema Operacional instalado na máquina. Nele, o Sistema Operacional é apresentado como um sistema externo que fornece os recursos necessários para a execução do instalador e a preparação do pendrive para utilização do Ventoy.
 
-Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/Ventoy2Disk/DiskService.c, linhas 46 a 57**), que demonstra que o instalador não realiza diretamente as operações sobre o dispositivo, mas utiliza interfaces nativas disponibilizadas pelo Sistema Operacional. No Windows, por exemplo, é utilizada a função DISK_CleanDisk para receber o identificador da unidade e atribui a limpeza das partições internas do próprio Windowns.
+Essa integração também pode ser identificada no código-fonte (**[Ventoy2Disk/Ventoy2Disk/DiskService.c](./Ventoy2Disk/Ventoy2Disk/DiskService.c), linhas 46 a 57**), que demonstra que o instalador não realiza diretamente as operações sobre o dispositivo, mas utiliza interfaces nativas disponibilizadas pelo Sistema Operacional. No Windows, por exemplo, é utilizada a função DISK_CleanDisk para receber o identificador da unidade e atribui a limpeza das partições internas do próprio Windows.
 
 <p align="centro">
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/3ebe4821-3d83-412e-b696-74c420c86421" />
 </p>
-
-
 
 ## Diagrama de Pacote
 <p align="center">
@@ -24,3 +22,8 @@ Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/
 <br>
   <strong>Fonte:</strong> Elaborado pelos autores, 2026.
 </p>
+
+O diagrama de pacotes representa a organização da estrutura do Ventoy em módulos não dependentes, fazendo uma separação por interfaces de instalações e configuração dos arquivos responsáveis pela inicialização. Para exemplificar, o pacote de Ventoy2Disk_WinUI depende do pacote INSTALL_Playload, que possui arquivos base para tornar o pendrive ou dispositivo inicializável.
+Tal dependência também pode ser identificada no código-fonte (**Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.h, na definição de caminhos de aquivos**)
+
+
