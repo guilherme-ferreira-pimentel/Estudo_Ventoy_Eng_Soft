@@ -24,6 +24,7 @@ Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/
 </p>
 
 O diagrama de pacotes representa a organização da estrutura do Ventoy em módulos não dependentes, fazendo uma separação por interfaces de instalações e configuração dos arquivos responsáveis pela inicialização. Para exemplificar, o pacote de Ventoy2Disk_WinUI depende do pacote INSTALL_Playload, que possui arquivos base para tornar o pendrive ou dispositivo inicializável.
+
 Tal dependência também pode ser identificada no código-fonte (**Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.h, na definição de caminhos de arquivos**), na definição demostra que o instalador não gera arquivos de boot do zero, no entanto realiza a busca de binários já prontos dentro da pasta de instalação.  Por exemplo, a utilização de constantes VENTOY_FILE_BOOT_IMG, VENTOY_FILE_CORE_IMG e VENTOY_FILE_DISK_IMG para localizar essas ISOs na base e realizar a gravação na unidade USB.
 
 
