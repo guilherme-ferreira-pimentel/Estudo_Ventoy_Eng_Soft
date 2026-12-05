@@ -4,7 +4,7 @@
 A intervenção prática foi desenvolvida em um fork próprio do projeto **Ventoy** (`v1.1.18`), seguindo o fluxo de versionamento colaborativo exigido:
 * **Repositório do código-fonte (Fork):** [pimenteldavinci/Ventoy](https://github.com/pimenteldavinci/Ventoy)
 * **Branch de desenvolvimento:** [`feat(ui)`](https://github.com/pimenteldavinci/Ventoy/tree/feat(ui))
-* **Pull Request (com descrição e revisão aprovada por `gabriely-prado`):** [Pull Request #1](https://github.com/pimenteldavinci/Ventoy/pull/1) *(ajuste o número `#1` ou `#2` conforme o link final do PR)*
+* **Pull Request (com descrição e revisão aprovada por `gabriely-prado`):** [Pull Request #1](https://github.com/pimenteldavinci/Ventoy/pull/1) 
 * **Commits principais:**
   * `feat(ui): add tooltips explanatory` (`e2a6664`) — Implementação dos controles estáticos (`?`) e da janela `TOOLTIPS_CLASS` na API Win32.
   * `docs(ui): documenta identificadores dos tooltips no resource.h` (`97ceb23`) — Documentação dos IDs dos novos controles de ajuda.
