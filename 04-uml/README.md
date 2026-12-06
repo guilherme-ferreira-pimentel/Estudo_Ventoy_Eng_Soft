@@ -54,8 +54,9 @@ A modelagem da classe abstrata **`ArquivoImagem`** e de suas especializações n
 
 ---
 
-<img width="472" height="246" alt="image" src="https://github.com/user-attachments/assets/8938e53d-f42f-4160-95c9-ad9ade066ad2" />
-<img width="251" height="438" alt="image" src="https://github.com/user-attachments/assets/4b0c26f0-b84a-46ee-870e-30b07f373a59" />
+<img width="433" height="204" alt="image" src="https://github.com/user-attachments/assets/8ca05bcc-5578-41ef-bccb-4c98224d9526" />
+<img width="236" height="434" alt="image" src="https://github.com/user-attachments/assets/6055f4fd-7a06-43f1-8e48-fd9d673cf6da" />
+
 
 
  
