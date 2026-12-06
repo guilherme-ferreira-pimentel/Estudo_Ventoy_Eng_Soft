@@ -29,7 +29,7 @@ Tal dependência também pode ser identificada no código-fonte (**Ventoy2Disk/V
 
 ## Diagrama de Atividades
 <p align="center">
-<img width="350" height="600" alt="diag3-atv" src="https://github.com/user-attachments/assets/d5662b68-3f59-4931-8d98-99b548784b46" />
+<img width="400" height="700" alt="diag3-atv" src="https://github.com/user-attachments/assets/d5662b68-3f59-4931-8d98-99b548784b46" />
 <br>
   <strong>Fonte:</strong> Elaborado pelos autores, 2026.
 </p>
