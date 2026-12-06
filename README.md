@@ -27,16 +27,27 @@ Explorar o funcionamento interno do **Ventoy** como novos integrantes da equipe 
 * <b> Solução Proposta: </b> Implementação de balões explicativos *(tooltips)* ao passar o mouse sobre os 3 controles críticos da tela principal na versão Windows (**Instalar**, **Atualizar** e na na escolha de **Estilo de Partição: MBR/GPT**). A solução vai exibir uma linguagem simples (português e inglês) explicando o que cada opção faz quando o usuário utiliza.
 * <b>Benefício esperado: </b> Redução de erros de configurações por usuários leigos, menor dependência de tutoriais externos e garantir maior usabilidade e segurança para o usuário executar a formatação.
 
-###
+#### Instruções para Executar a Intervenção
 
+A intervenção experimental (balões explicativos / *tooltips* nativos Win32) foi implementada no fork [`pimenteldavinci/Ventoy`](https://github.com/guilherme-ferreira-pimentel/Ventoy) (branch `feat(ui)`), nos arquivos `WinDialog.c`, `Ventoy2Disk.rc` e `resource.h` dentro de `Ventoy2Disk/Ventoy2Disk/`.
 
+### 1. Pré-requisitos
+* Sistema operacional **Windows 10 ou 11**;
+* **Visual Studio 2022** (ou *Visual Studio 2022 Build Tools*) com a carga de trabalho **Desenvolvimento para desktop com C++** (`msbuild` e SDK do Windows);
+* **Git** para clonar o repositório.
 
+### 2. Clonar o repositório da intervenção
+```bash
+git clone -b feat(ui) [https://github.com/pimenteldavinci/Ventoy.git](https://github.com/pimenteldavinci/Ventoy.git)
+cd Ventoy/Ventoy2Disk
+```
+### 3. Compilar o Ventoy2Disk.exe
+Pelo terminal (Developer Command Prompt for VS 2022)
+```bash
+msbuild Ventoy2Disk.sln /p:Configuration=Release /p:Platform=x64
+```
+Ou pela interface do Visual Studio: abra o arquivo Ventoy2Disk.sln, selecione a configuração Release (x64 ou Win32) na barra superior e pressione Ctrl + Shift + B (Build Solution).
 
-
-
-
- 
- 
-  
-  
-
+### 4. Testar os tooltips
+ * Execute o binário Ventoy2Disk.exe gerado na pasta de saída (Release/).
+ * Na janela principal do programa, posicione o cursor do mouse sobre os ícones ? ao lado dos controles Instalar, Atualizar e do indicador de Estilo de Partição (MBR/GPT) para visualizar os balões explicativos.
