@@ -4,6 +4,6 @@ Trabalho prático da disciplina de **Engenharia de Software 1**, no semestre 202
 
 ### Integrantes 
 
-  Gabriely Prado Santos - 25.2.8032
-  Guilherme Ferreira Pimentel - 25.2.8017
+  * Gabriely Prado Santos - 25.2.8032
+  * Guilherme Ferreira Pimentel - 25.2.8017
 
