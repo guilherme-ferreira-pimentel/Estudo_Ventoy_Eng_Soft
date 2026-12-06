@@ -106,5 +106,14 @@ Além disso, essa parte pode ser retrata no código-fonte do diretório (**/GRUB
   <strong>Fonte: </strong> Elaborada pelos autores, 2026.
 </p>
 
+O **Diagrama de Sequência UML — Seleção e Boot Offline de ISO (Debian/Windows)** detalha a interação temporal entre o **Técnico de Suporte** e os componentes internos do bootloader do Ventoy desde a inicialização via USB até a transferência de execução para o instalador do sistema operacional em ambiente offline. O fluxo divide-se em três fases sequenciais:
+
+1. **Fase 1 — Inicialização e Varredura das Imagens:** Após o técnico iniciar o equipamento pelo pendrive, o **`NucleoVentoy`** inicializa o bootloader, valida a política de Secure Boot e aciona o componente **`Particao`** para varrer o sistema de arquivos (exFAT/NTFS) e retornar a lista de imagens disponíveis (`Debian.iso`, `Windows.iso`).
+2. **Fase 2 — Exibição e Seleção na Interface de Boot:** O núcleo repassa a lista ao **`MenuBoot`**, que renderiza a interface visual no terminal gráfico/texto e aguarda a entrada do técnico. Ao pressionar `ENTER` sobre a ISO desejada, o menu retorna a referência da **`ImagemIso`** selecionada.
+3. **Fase 3 — Mapeamento Físico e Carregamento Offline (*Chainload*):** O **`NucleoVentoy`** inicia o encadeamento (`carregarEmCadeia`) e delega à **`ImagemIso`** a leitura dos clusters e setores físicos no disco (`ventoy_img_chunk`). Conforme o firmware ativo (bloco condicional `alt`), o sistema emula a unidade via interrupção BIOS (`emularInt13h`) em modo **Legacy BIOS** ou monta o disco virtual em memória (`montarDiscoRAM`) em modo **UEFI**, transferindo por fim o controle ao instalador offline.
+
+<img width="425" height="776" alt="image" src="https://github.com/user-attachments/assets/70cbefcd-4315-452f-8d0c-d2e00310d83d" />
+<img width="626" height="678" alt="image" src="https://github.com/user-attachments/assets/7df307f3-d0cc-44f5-81ba-4c6d7b350056" />
+<img width="569" height="170" alt="image" src="https://github.com/user-attachments/assets/61ecd6a3-57e2-448d-b04e-c726d84d160b" />
 
 
