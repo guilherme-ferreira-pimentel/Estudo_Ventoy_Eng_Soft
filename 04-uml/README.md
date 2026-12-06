@@ -24,7 +24,7 @@ Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/
   <strong>Fonte:</strong> Elaborado pelos autores, 2026.
 </p>
 
-O diagrama de classes modela a arquitetura do Ventoy adaptando seus módulos e estruturas em C para a orientação a objetos. Nesse modelo, a interface de instalação ***InterfaceInstalador*** é separado pelo boot ***NúcleoVentoy***, que gerencia a classe abstrata ***ArquivoImagem*** e suas especializações(ImagemIso, ImagemWim, ImagemImg, ImagemVhd e ImagemEfi) para carregar diferentes tipos de imagens.
+O diagrama de classes modela a arquitetura do Ventoy adaptando seus módulos e estruturas em C para a orientação a objetos. Nesse modelo, a interface de instalação ***InterfaceInstalador*** é separado pelo boot ***NúcleoVentoy***, que gerencia a classe abstrata ***ArquivoImagem*** e suas especializações(ImagemIso, ImagemWim, ImagemImg, ImagemVhd e ImagemEfi) para carregar diferentes tipos de imagens, como comprovado no README do software.
 
 Ao partir para o código é possível notar essa relação entre o núcleo de boot e as imagens através do (**GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h**), onde são definidas as estruturas(***structs***) de armazenamento de imagem. Por exemplos, a ***struct*** ventoy_iso_file, guarda nome, o caminho e a posição físicas dos setores ***ventoy_img_chunk*** de cada arquivo da classe ***ArquivoImagem***.
 
@@ -68,5 +68,10 @@ Além disso, essa parte pode ser retrata no código-fonte do diretório (**/GRUB
 
 <p align="center"> 
 <img width="639" height="354" alt="image" src="https://github.com/user-attachments/assets/310c3e21-fb02-4bbb-9ae7-c8ba5ccedb57" />
+
+## 4.5 Diagrama de sequência
+
+<img width="1200" height="600" alt="diag5-seq" src="https://github.com/user-attachments/assets/96cf0ff9-3972-487e-8647-ece0eaf8dc58" />
+
 
 
