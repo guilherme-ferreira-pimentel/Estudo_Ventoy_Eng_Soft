@@ -26,11 +26,24 @@ Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/
   <strong>Fonte:</strong> Elaborado pelos autores, 2026.
 </p>
 
-O diagrama de classes modela a arquitetura do Ventoy adaptando seus módulos e estruturas em C para a orientação a objetos. Nesse modelo, a interface de instalação ***InterfaceInstalador*** é separado pelo boot ***NúcleoVentoy***, que gerencia a classe abstrata ***ArquivoImagem*** e suas especializações(ImagemIso, ImagemWim, ImagemImg, ImagemVhd e ImagemEfi) para carregar diferentes tipos de imagens, como comprovado no README do software.
 
-Ao partir para o código é possível notar essa relação entre o núcleo de boot e as imagens através do (**GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h**), onde são definidas as estruturas(***structs***) de armazenamento de imagem. Por exemplos, a ***struct*** ventoy_iso_file, guarda nome, o caminho e a posição físicas dos setores ***ventoy_img_chunk*** de cada arquivo da classe ***ArquivoImagem***.
+O diagrama de classes modela a arquitetura do Ventoy adaptando seus módulos e estruturas procedurais em C para o paradigma de orientação a objetos. Nesse modelo, a interface de provisionamento (**`InterfaceInstalador`**) é desacoplada do motor de inicialização (**`NucleoVentoy`**), que gerencia a classe abstrata **`ArquivoImagem`** e suas especializações (**`ImagemIso`**, **`ImagemWim`**, **`ImagemImg`**, **`ImagemVhd`** e **`ImagemEfi`**) para carregar diferentes formatos de mídia diretamente, conforme documentado no [`README.md`](https://github.com/ventoy/Ventoy/blob/v1.1.18/README.md) oficial do projeto.
 
-A classe InterfaceInstalador é comprovada no código-fonte de Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.c: as funções Ventoy2DiskInit e FilterPhysicalDrive implementam a listagem de unidades USB (+listarUnidades()), enquanto IsVentoyPhyDrive e GetVentoyFsNameInPhyDrive validam o estilo de particionamento (MBR ou GPT via assinatura "EFI PART" / flag 0xEE) e o sistema de arquivos (exFAT, NTFS, FAT32), evidenciando que o módulo atua exclusivamente no provisionamento e diagnóstico do dispositivo físico no sistema hospedeiro, separado do motor de boot (NucleoVentoy).
+#### 1. Separação do Provisionamento (`InterfaceInstalador`)
+A classe **`InterfaceInstalador`** é comprovada no código-fonte de [`Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.c`](https://github.com/ventoy/Ventoy/blob/v1.1.18/Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.c):
+* **Listagem de unidades (`+listarUnidades()`):** Implementada pelas funções `Ventoy2DiskInit` e `FilterPhysicalDrive`, que enumeram e filtram os dispositivos físicos USB conectados ao sistema hospedeiro.
+* **Validação de particionamento e sistema de arquivos (`estiloParticao` / `sistemaArquivos`):** Realizada por `IsVentoyPhyDrive` (que identifica `MBR` ou `GPT` por meio da assinatura `"EFI PART"` e da flag `0xEE`) e `GetVentoyFsNameInPhyDrive` (que verifica `exFAT`, `NTFS` e `FAT32`).
+* **Desacoplamento:** Evidencia que o módulo atua exclusivamente na preparação e no diagnóstico do dispositivo físico no sistema operacional hospedeiro, sem executar rotinas de carregamento de imagens, responsabilidade isolada no **`NucleoVentoy`**.
+
+#### 2. Gerenciamento de Imagens (`NucleoVentoy` e `ArquivoImagem`)
+No código do bootloader, a relação entre o núcleo de boot e as imagens é comprovada em [`GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h`](https://github.com/ventoy/Ventoy/blob/v1.1.18/GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h) e [`GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_def.h`](https://github.com/ventoy/Ventoy/blob/v1.1.18/GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_def.h):
+* **Classe Abstrata (`ArquivoImagem`):** Representada pelas estruturas de metadados e mapeamento físico de imagens (como `ventoy_iso_file` / `img_info` e `ventoy_img_chunk`), que armazenam o nome, o caminho e a localização física dos setores de cada arquivo no disco.
+* **Especializações (`ImagemIso`, `ImagemWim`, `ImagemImg`, `ImagemVhd` e `ImagemEfi`):** Discriminadas pela enumeração `VTOY_FILE_FLT` e pelas constantes `img_type_iso`, `img_type_wim`, `img_type_img`, `img_type_vhd` e `img_type_efi`, permitindo ao **`NucleoVentoy`** despachar cada formato para sua rotina especializada de inicialização.
+
+A modelagem da classe abstrata **`ArquivoImagem`** e de suas especializações no **`NucleoVentoy`** é comprovada diretamente no código-fonte de [`GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_def.h`](https://github.com/ventoy/Ventoy/blob/v1.1.18/GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ventoy_def.h) (versão `v1.1.18`):
+
+* **Classe Abstrata `ArquivoImagem`:** Corresponde à estrutura `struct img_info` (e à lista global `g_ventoy_img_list`), que encapsula os metadados genéricos de qualquer mídia detectada — nome (`name`), caminho (`path`), tamanho (`size`) e identificador de formato (`type`).
+* **Especializações (`ImagemIso`, `ImagemWim`, `ImagemImg`, `ImagemVhd` e `ImagemEfi`):** Correspondem à enumeração `VTOY_FILE_FLT` e às constantes `img_type_iso`, `img_type_wim`, `img_type_img`, `img_type_vhd` e `img_type_efi`, que discriminam cada formato para despachar o carregamento às rotinas especializadas declaradas no mesmo cabeçalho (`ventoy_cmd_windows_chain_data`, `ventoy_cmd_linux_chain_data`, `ventoy_cmd_wim_chain_data` e `ventoy_cmd_load_vhdboot`).
 
 <img width="707" height="232" alt="image" src="https://github.com/user-attachments/assets/61d14694-5a34-4dcb-bccb-cc26781968a1" />
 
