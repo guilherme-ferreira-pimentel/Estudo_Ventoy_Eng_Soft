@@ -23,7 +23,7 @@ Explorar o funcionamento interno do **Ventoy** como novos integrantes da equipe 
 ###  Proposta de Evolução : Balões de Ajuda Explicatovos (_Tooltips_).
 
 * <b> Problema: </b> A interface inicial do Ventoy exibe termos técnicos com *MBR*, *GPT*, *SecureBoot* e *Partition Configuration* sem nenhuma descrição visual ou aviso explicativo, levando usuários iniciantes a escolherem configurações não compatíveis com os seus computadores ou a cometerem erros durante a criação do pendrive.
-* <b>Evidência: </b> [Ventoy Discussion #1807](https://github.com/ventoy/Ventoy/discussions/1807)
+* <b>Evidência: </b> `Ventoy Discussion #1807`(https://github.com/ventoy/Ventoy/discussions/1807)
 
 
 
