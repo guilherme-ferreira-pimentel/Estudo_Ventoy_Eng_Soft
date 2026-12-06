@@ -68,6 +68,7 @@ Além disso, essa parte pode ser retrata no código-fonte do diretório (**/GRUB
 
 <p align="center"> 
 <img width="639" height="354" alt="image" src="https://github.com/user-attachments/assets/310c3e21-fb02-4bbb-9ae7-c8ba5ccedb57" />
+</p>
 
 ## 4.5 Diagrama de sequência
 
