@@ -18,6 +18,11 @@ Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/
 </p>
 
 ## 4.2 Diagrama de Classe
+<p align="center">
+<img width="600" height="400" alt="diagr4-clas" src="https://github.com/user-attachments/assets/43e698df-ebbc-4167-984e-4708e4c6d5f8" />
+<br>
+  <strong>Fonte:</strong> Elaborado pelos autores, 2026.
+</p>
 
 
 ## 4.3 Diagrama de Pacote
