@@ -1,7 +1,7 @@
 # 8. Registro de Uso de Inteligência Artificial (`ia.md`)
 
 - **Ferramenta utilizada:** Google Gemini
-- **Objetivo geral:** Apoiar todo o ciclo de desenvolvimento do estudo de caso do **Ventoy (v1.1.18)**, abrangendo desde o refinamento do backlog e definição do *Minimum Viable Product* (MVP) até a implementação técnica na API Win32 em C (`WinDialog.c`, `Ventoy2Disk.rc` e `resource.h`), compilação via MSBuild e organização do fluxo colaborativo no GitHub.
+- **Objetivo geral:** Apoiar todo o ciclo de desenvolvimento do estudo de caso do **Ventoy (v1.1.18)**, abrangendo desde o refinamento do backlog e definição do *Minimum Viable Product* (MVP) até a ajuda para questões ortográficas e melhoria nos textos, localizações de trechos relevantes do código-fonte, ajuda no design dos diagramas, a implementação técnica na API Win32 em C (`WinDialog.c`, `Ventoy2Disk.rc` e `resource.h`), compilação via MSBuild e organização do fluxo colaborativo no GitHub.
 
 ---
 
