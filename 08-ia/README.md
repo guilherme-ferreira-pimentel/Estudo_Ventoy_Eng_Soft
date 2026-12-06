@@ -58,7 +58,32 @@
 
 ---
 
+1.7 Síntese e Refino do Objetivo do Projeto
 
+* **Objetivo:** Tornar a descrição do objetivo do projeto mais concisa, direta, melhorando a ortografia e verificando a fluidez do texto
+* **Prompt utilizado:**
+  > *"Preciso reescrever o objetivo do README nosso projeto de Engenharia de Software sobre o Ventoy (v1.1.18) para que fique um pouco mais curto do o atual, sem divagações e verificando a ortografia.
+* **Resultado utilizado:** Redação e correção final enxuta do objetivo geral e da proposta de evolução do `Ventoy`.
+  
+---
+
+1.8 Ajuda na melhora Design da Diagramação e Refino Estrutural (PlantUML e Mermaid)
+
+* **Objetivo:** Corrigir falhas de layout e alinhar a semântica do diagrama de Classe (v1.1.18) à notação de Sommerville.
+* **Prompt utilizado:**
+  > *"Estamos modelando o Ventoy em PlantUML. Preciso ajustar o layout para evitar sobreposição de rótulos e melhorar o espaçamento, além de corrigir o diagrama de classes: remover a relação direta entre Ventoy2DiskUI e StorageDevice, que não existe no diagrama base enviado, e expandir ImageFile para contemplar todos os tipos de imagem que o Ventoy trababalha como IsoImage, WimImage, ImgImage, VhdImage e EfiImage. "*
+* **Resultado utilizado:** Códigos PlantUML corrigidos e renderizados com separação clara entre interface, núcleo (`VentoyCore`/`BootMenu`) e abstração de imagens.
+
+---
+
+1.9 Localização de Estruturas e Rastreabilidade no Código-Fonte
+
+* **Objetivo:** Identificar funções, constantes e structs  no repositório oficial do `Ventoy` para comprovar a correspondência entre os diagramas UML e o código em C.
+* **Prompt utilizado:**
+  > *"Preciso realizar a rastreabilidade do trabalho de engenharia de software. Para isso, me ajude a localizar no repositório oficial as constantes de imagem de boot, rotinas de limpeza de disco e as structs de mapeamento de chunks e parâmetros do GRUB2."*
+* **Resultado utilizado:** Mapeamento direto das evidências no código: constantes `VENTOY_FILE_BOOT_IMG`, `VENTOY_FILE_CORE_IMG` e `VENTOY_FILE_DISK_IMG` em `Ventoy2Disk.h`; função `DISK_CleanDisk` em `Ventoy2Disk/Ventoy2Disk/DiskService.c` (linhas 46–57); e as structs `ventoy_img_chunk`, `ventoy_grub_param` e `ventoy_image_desc` em `GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h`.
+
+---
 
 ## 2. Abordagens e Resultados Descartados
 
