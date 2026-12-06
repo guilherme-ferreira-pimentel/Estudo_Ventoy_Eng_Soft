@@ -58,6 +58,8 @@
 
 ---
 
+
+
 ## 2. Abordagens e Resultados Descartados
 
 Durante o processo de refinamento técnico e validação de escopo junto ao docente, determinadas propostas e modelagens iniciais foram descartadas por critérios de viabilidade, aderência metodológica ou risco técnico:
