@@ -113,8 +113,8 @@ Durante o processo de refinamento técnico e validação de escopo junto ao doce
 
 * **Objetivo:** Registrar as correções manuais feitas durante a rastreabilidade arquitetural do `Ventoy` (v1.1.18), descartando caminhos de diretório e arquivos sugeridos incorretamente pela IA antes da validação final no repositório.
 * **Prompt utilizado:**
-  > *"Esse caminho está errado, essa pasta/arquivo não existe nessa estrutura no repositório oficial do Ventoy. O caminho certo para o cabeçalho do GRUB2 é `GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h`, e não o diretório que você indicou.
-  >  *"As structs `ventoy_img_chunk`, `ventoy_grub_param` e `ventoy_image_desc`, e as constantes que comprovam não estão localizadas nesse arquivo que você apontou."*
+  > "Esse caminho está errado, essa pasta/arquivo não existe nessa estrutura no repositório oficial do Ventoy. O caminho certo para o cabeçalho do GRUB2 é `GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h`, e não o diretório que você indicou.
+  >  "As structs `ventoy_img_chunk`, `ventoy_grub_param` e `ventoy_image_desc`, e as constantes que comprovam não estão localizadas nesse arquivo que você apontou."*
 * **Resultado descartado:**
   * Sugestões de caminhos abreviados ou inexistentes na árvore de diretórios do `GRUB2` e do `Ventoy2Disk` que não correspondiam à estrutura real do GitHub (`GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h` e `Ventoy2Disk.h`).
   * Atribuição incorreta das declarações das structs (`ventoy_img_chunk`, `ventoy_grub_param`, `ventoy_image_desc`) e das constantes de imagem de boot (`VENTOY_FILE_*`) a arquivos `.c` ou módulos trocados.
