@@ -30,7 +30,20 @@ O diagrama de classes modela a arquitetura do Ventoy adaptando seus módulos e e
 
 Ao partir para o código é possível notar essa relação entre o núcleo de boot e as imagens através do (**GRUB2/MOD_SRC/grub-2.04/include/grub/ventoy.h**), onde são definidas as estruturas(***structs***) de armazenamento de imagem. Por exemplos, a ***struct*** ventoy_iso_file, guarda nome, o caminho e a posição físicas dos setores ***ventoy_img_chunk*** de cada arquivo da classe ***ArquivoImagem***.
 
+A classe InterfaceInstalador é comprovada no código-fonte de Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.c: as funções Ventoy2DiskInit e FilterPhysicalDrive implementam a listagem de unidades USB (+listarUnidades()), enquanto IsVentoyPhyDrive e GetVentoyFsNameInPhyDrive validam o estilo de particionamento (MBR ou GPT via assinatura "EFI PART" / flag 0xEE) e o sistema de arquivos (exFAT, NTFS, FAT32), evidenciando que o módulo atua exclusivamente no provisionamento e diagnóstico do dispositivo físico no sistema hospedeiro, separado do motor de boot (NucleoVentoy).
+
 <img width="707" height="232" alt="image" src="https://github.com/user-attachments/assets/61d14694-5a34-4dcb-bccb-cc26781968a1" />
+
+---
+
+<img width="628" height="395" alt="image" src="https://github.com/user-attachments/assets/f5f6df8f-3ef0-4e15-b129-2ad68e650804" />
+<img width="671" height="764" alt="image" src="https://github.com/user-attachments/assets/3efa2cbb-38a5-432b-a5e6-b51799ba9e29" />
+
+---
+
+<img width="472" height="246" alt="image" src="https://github.com/user-attachments/assets/8938e53d-f42f-4160-95c9-ad9ade066ad2" />
+<img width="251" height="438" alt="image" src="https://github.com/user-attachments/assets/4b0c26f0-b84a-46ee-870e-30b07f373a59" />
+
 
  
 
