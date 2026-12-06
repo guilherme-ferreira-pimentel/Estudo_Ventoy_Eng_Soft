@@ -2,7 +2,7 @@
 
 ## 1. Repositório da Intervenção e Fluxo Git
 A intervenção prática foi desenvolvida em um fork próprio do projeto **Ventoy** (`v1.1.18`), seguindo o fluxo de versionamento colaborativo exigido:
-* **Repositório do código-fonte (Fork):** [pimenteldavinci/Ventoy](https://github.com/pimenteldavinci/Ventoy)
+* **Repositório do código-fonte (Fork):** [guilherme-ferreira-pimentel/Ventoy](https://github.com/guilherme-ferreira-pimentel/Ventoy)
 * **Branch de desenvolvimento:** [`feat(ui)`](https://github.com/pimenteldavinci/Ventoy/tree/feat(ui))
 * **Pull Request (com descrição e revisão aprovada por `gabriely-prado`):** [Pull Request #1](https://github.com/pimenteldavinci/Ventoy/pull/1) 
 * **Commits principais:**
