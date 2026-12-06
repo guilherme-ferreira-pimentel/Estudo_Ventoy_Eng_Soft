@@ -64,14 +64,18 @@ Além disso, essa parte pode ser retrata no código-fonte do diretório (**/GRUB
 
 <p align="center">
 <img width="686" height="760" alt="image" src="https://github.com/user-attachments/assets/d6017957-9754-4fa1-a924-6fdfc0d91e38" />
-
+</p>
 
 <p align="center"> 
 <img width="639" height="354" alt="image" src="https://github.com/user-attachments/assets/310c3e21-fb02-4bbb-9ae7-c8ba5ccedb57" />
 
 ## 4.5 Diagrama de sequência
 
+<p align="center">
 <img width="1200" height="700" alt="diag5-seq" src="https://github.com/user-attachments/assets/96cf0ff9-3972-487e-8647-ece0eaf8dc58" />
+<br>
+  <strong>Fonte: </strong> Elaborada pelos autores, 2026.
+</p>
 
 
 
