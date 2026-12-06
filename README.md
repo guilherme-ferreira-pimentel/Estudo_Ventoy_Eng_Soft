@@ -17,6 +17,20 @@ O software escolhido  foi o Ventoy , ferramenta _open source_ voltada para a cri
 * <b>Site  Oficial e Documentação: </b>ht
 
 ### Objetivo do Trabalho
+
+Explorar o funcionamento interno do **Ventoy** como novos integrantes da equipe de desenvolvimento: mapear o problema solucionado, o perfil dos usuários, os requisitos, a arquitetura e a dinâmica do projeto com base nos artefatos do repositório existente, além de realizar uma especificação, modelagem do sistema e pensar em uma proposta de evolução para o _open source_ Ventoy.
+
+###  Proposta de Evolução : Balões de Ajuda Explicatovos (_Tooltips_).
+
+* <b> Problema: </b> A interface inicial do Ventoy exibe termos técnicos com *MBR*, *GPT*, *SecureBoot* e *Partition Configuration* sem nenhuma descrição visual ou aviso explicativo, levando usuários iniciantes a escolherem configurações não compatíveis com os seus computadores ou a cometerem erros durante a criação do pendrive.
+* <b>Evidência: </b> [Ventoy Discussion #1807](https://github.com/ventoy/Ventoy/discussions/1807)
+
+
+
+
+
+
+
  
  
   
