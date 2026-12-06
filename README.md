@@ -87,6 +87,7 @@ A compilação pode ser realizada pelo terminal.
 Abra o **Developer Command Prompt for VS 2022**, navegue até o diretório `Ventoy/Ventoy2Disk` e execute:
 
 ```bash
+cd /d "%USERPROFILE%\Ventoy\Ventoy2Disk"
 msbuild Ventoy2Disk.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
 ```
 
