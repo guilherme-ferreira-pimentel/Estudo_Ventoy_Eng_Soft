@@ -55,7 +55,7 @@ Para executar a intervenção, são necessários:
 Clone o repositório diretamente na branch que contém a intervenção:
 
 ```bash
-git clone -b feat/ui https://github.com/pimenteldavinci/Ventoy.git
+git clone -b feat/ui https://github.com/guilherme-ferreira-pimentel/Ventoy
 cd Ventoy/Ventoy2Disk
 ```
 
