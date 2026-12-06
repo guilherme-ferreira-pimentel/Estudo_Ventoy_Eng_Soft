@@ -20,10 +20,14 @@ O software escolhido  foi o Ventoy , ferramenta _open source_ voltada para a cri
 
 Explorar o funcionamento interno do **Ventoy** como novos integrantes da equipe de desenvolvimento: mapear o problema solucionado, o perfil dos usuários, os requisitos, a arquitetura e a dinâmica do projeto com base nos artefatos do repositório existente, além de realizar uma especificação, modelagem do sistema e pensar em uma proposta de evolução para o _open source_ Ventoy.
 
-###  Proposta de Evolução : Balões de Ajuda Explicatovos (_Tooltips_).
+###  Proposta de Evolução: 
 
 * <b> Problema: </b> A interface inicial do Ventoy exibe termos técnicos com *MBR*, *GPT*, *SecureBoot* e *Partition Configuration* sem nenhuma descrição visual ou aviso explicativo, levando usuários iniciantes a escolherem configurações não compatíveis com os seus computadores ou a cometerem erros durante a criação do pendrive.
-* <b>Evidência: </b> `Ventoy Discussion #1807`(https://github.com/ventoy/Ventoy/discussions/1807)
+* <b>Evidência: </b> [Ventoy Discussion #1807](https://github.com/ventoy/Ventoy/discussions/1807).
+* <b> Solução Proposta: </b> Implementação de balões explicativos *(tooltips)* ao passar o mouse sobre os 3 controles críticos da tela principal na versão Windows (**Instalar**, **Atualizar** e na na escolha de **Estilo de Partição: MBR/GPT**). A solução vai exibir uma linguagem simples (português e inglês) explicando o que cada opção faz quando o usuário utiliza.
+* <b>Benefício esperado: </b> Redução de erros de configurações por usuários leigos, menor dependência de tutoriais externos e garantir maior usabilidade e segurança para o usuário executar a formatação.
+
+###
 
 
 
