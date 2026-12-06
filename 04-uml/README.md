@@ -71,7 +71,7 @@ Além disso, essa parte pode ser retrata no código-fonte do diretório (**/GRUB
 
 ## 4.5 Diagrama de sequência
 
-<img width="1200" height="600" alt="diag5-seq" src="https://github.com/user-attachments/assets/96cf0ff9-3972-487e-8647-ece0eaf8dc58" />
+<img width="1200" height="700" alt="diag5-seq" src="https://github.com/user-attachments/assets/96cf0ff9-3972-487e-8647-ece0eaf8dc58" />
 
 
 
