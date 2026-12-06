@@ -27,4 +27,10 @@ O diagrama de pacotes representa a organização da estrutura do Ventoy em módu
 
 Tal dependência também pode ser identificada no código-fonte (**Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.h, na definição de caminhos de arquivos**), na definição demostra que o instalador não gera arquivos de boot do zero, no entanto realiza a busca de binários já prontos dentro da pasta de instalação.  Por exemplo, a utilização de constantes VENTOY_FILE_BOOT_IMG, VENTOY_FILE_CORE_IMG e VENTOY_FILE_DISK_IMG para localizar essas ISOs na base e realizar a gravação na unidade USB.
 
+## Diagrama de Atividades
+<p align="center">
+<img width="350" height="600" alt="diag3-atv" src="https://github.com/user-attachments/assets/d5662b68-3f59-4931-8d98-99b548784b46" />
+<br>
+  <strong>Fonte:</strong> Elaborado pelos autores, 2026.
+</p>
 
