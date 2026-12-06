@@ -58,7 +58,7 @@
 
 ---
 
-1.7 Síntese e Refino do Objetivo do Projeto
+### 1.7 Síntese e Refino do Objetivo do Projeto
 
 * **Objetivo:** Tornar a descrição do objetivo do projeto mais concisa, direta, melhorando a ortografia e verificando a fluidez do texto
 * **Prompt utilizado:**
@@ -67,7 +67,7 @@
   
 ---
 
-1.8 Ajuda na melhora Design da Diagramação e Refino Estrutural (PlantUML e Mermaid)
+### 1.8 Ajuda na melhora Design da Diagramação e Refino Estrutural (PlantUML e Mermaid)
 
 * **Objetivo:** Corrigir falhas de layout e alinhar a semântica do diagrama de Classe (v1.1.18) à notação de Sommerville.
 * **Prompt utilizado:**
@@ -76,7 +76,7 @@
 
 ---
 
-1.9 Localização de Estruturas e Rastreabilidade no Código-Fonte
+### 1.9 Localização de Estruturas e Rastreabilidade no Código-Fonte
 
 * **Objetivo:** Identificar funções, constantes e structs  no repositório oficial do `Ventoy` para comprovar a correspondência entre os diagramas UML e o código em C.
 * **Prompt utilizado:**
