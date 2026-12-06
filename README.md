@@ -13,8 +13,8 @@ O software escolhido  foi o Ventoy , ferramenta _open source_ voltada para a cri
 
 **Repositório Original:** https://github.com/ventoy/Ventoy.
 * <b>Versão Analisada: </b> ['v1.1.18'] - versão mais recente até o momento da realização do trabalho.
-* **Lincença: ** O Ventoy utiliza a GPLv3 (GNU General Public License v.3.0)
-* **Site  Oficial e Documentação: ** ht
+* <b>Lincença: </b> O Ventoy utiliza a GPLv3 (GNU General Public License v.3.0)
+* <b>Site  Oficial e Documentação: </b>ht
 
 ### Objetivo do Trabalho
  
