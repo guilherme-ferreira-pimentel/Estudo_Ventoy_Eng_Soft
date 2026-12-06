@@ -27,53 +27,134 @@ Explorar o funcionamento interno do **Ventoy** como novos integrantes da equipe 
 * <b> Solução Proposta: </b> Implementação de balões explicativos *(tooltips)* ao passar o mouse sobre os 3 controles críticos da tela principal na versão Windows (**Instalar**, **Atualizar** e na na escolha de **Estilo de Partição: MBR/GPT**). A solução vai exibir uma linguagem simples (português e inglês) explicando o que cada opção faz quando o usuário utiliza.
 * <b>Benefício esperado: </b> Redução de erros de configurações por usuários leigos, menor dependência de tutoriais externos e garantir maior usabilidade e segurança para o usuário executar a formatação.
 
-## Instruções para Executar a Intervenção
+## Instruções para Execução da Intervenção
 
-A intervenção experimental (balões explicativos / *tooltips* nativos Win32) foi implementada no fork [`pimenteldavinci/Ventoy`](https://github.com/pimenteldavinci/Ventoy) (branch `feat(ui)`), nos arquivos `WinDialog.c`, `Ventoy2Disk.rc` e `resource.h` dentro de `Ventoy2Disk/Ventoy2Disk/`.
+A intervenção experimental, composta pela implementação de balões explicativos (*tooltips*) nativos da API Win32, está disponível no fork [pimenteldavinci/Ventoy](https://github.com/pimenteldavinci/Ventoy), na branch [`feat/ui`](https://github.com/pimenteldavinci/Ventoy/tree/feat/ui).
 
-### 1. Pré-requisitos
-* Sistema operacional **Windows 10 ou 11**;
-* **Visual Studio 2022** (ou *Visual Studio 2022 Build Tools*) com a carga de trabalho **Desenvolvimento para desktop com C++** (`msbuild` e SDK do Windows);
-* Pacote oficial extraído do **Ventoy 1.1.18 para Windows** (`ventoy-1.1.18-windows.zip`), contendo as pastas auxiliares (`boot/`, `ventoy/`, `plugin/`, etc.);
-* **Git** para clonar o repositório.
+As modificações foram realizadas nos seguintes arquivos:
 
-### 2. Clonar o repositório da intervenção
+- `WinDialog.c`
+- `Ventoy2Disk.rc`
+- `resource.h`
+
+Todos localizados no diretório `Ventoy2Disk/Ventoy2Disk/`.
+
+## 1. Pré-requisitos
+
+Para executar a intervenção, são necessários:
+
+- **Sistema operacional:** Windows 10 ou 11;
+- **Visual Studio 2022** ou Visual Studio 2022 Build Tools, com a carga de trabalho **Desenvolvimento para desktop com C++**, incluindo MSBuild e Windows SDK;
+- **Git** instalado;
+- Pacote oficial do [Ventoy 1.1.18 para Windows](https://github.com/ventoy/Ventoy/releases/tag/v1.1.18), extraído em um diretório local.
+
+> **Observação:** O pacote oficial é necessário para disponibilizar os diretórios auxiliares utilizados pelo programa, como `boot/`, `ventoy/` e `plugin/`.
+
+## 2. Clonagem do repositório
+
+Clone o repositório diretamente na branch que contém a intervenção:
+
 ```bash
-git clone -b feat(ui) [https://github.com/pimenteldavinci/Ventoy.git](https://github.com/pimenteldavinci/Ventoy.git)
+git clone -b feat/ui https://github.com/pimenteldavinci/Ventoy.git
 cd Ventoy/Ventoy2Disk
 ```
-Ou pela interface do Visual Studio: abra o arquivo Ventoy2Disk.sln, selecione a configuração Release (x64 ou Win32) na barra superior e pressione Ctrl + Shift + B (Build Solution).
 
-### 3. Compilar o Ventoy2Disk_X64.exe
-Pelo terminal (Developer Command Prompt for VS 2022):
+Após a clonagem, será necessário manter dois diretórios: um contendo o código-fonte do projeto e outro contendo os arquivos da versão oficial do Ventoy.
 
-DOS
-```bash
-msbuild Ventoy2Disk.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
-Ou pela interface do Visual Studio: abra o arquivo Ventoy2Disk.sln, selecione a configuração Release (x64 ou Win32) na barra superior e pressione Ctrl + Shift + B (Build Solution).
+Uma possível organização é:
+
+```text
+Projetos/
+├── Ventoy/
+│   └── Ventoy2Disk/
+│       └── ...
+│
+└── ventoy-1.1.18/
+    ├── boot/
+    ├── plugin/
+    ├── ventoy/
+    └── Ventoy2Disk_X64.exe
 ```
 
-### 4. Substituir o executável na release oficial e testar
-Localize o binário recém-compilado na pasta de saída (Ventoy2Disk\x64\Release\Ventoy2Disk_X64.exe).
+Os diretórios podem estar em outros locais, desde que sejam identificados corretamente durante as próximas etapas.
 
-Copie esse Ventoy2Disk_X64.exe e cole-o dentro da pasta extraída da release oficial (ventoy-1.1.18\). O binário depende das pastas boot/ e ventoy/ desse diretório para carregar a interface e os idiomas.
+## 3. Compilação
 
-Execute o Ventoy2Disk_X64.exe a partir dessa pasta e posicione o cursor do mouse sobre os ícones ? ao lado dos controles Instalar, Atualizar e do indicador de Estilo de Partição (MBR/GPT) para visualizar os balões explicativos.
+A compilação pode ser realizada pelo terminal.
 
-5. Como Inspecionar ou Baixar Apenas os Arquivos Alterados
-Caso deseje visualizar ou extrair somente os 3 arquivos modificados pela intervenção (WinDialog.c, Ventoy2Disk.rc e resource.h) sem navegar por toda a árvore do projeto:
+### 3.1. Dentro do terminal
 
-Pelo navegador (GitHub):
+Abra o **Developer Command Prompt for VS 2022**, navegue até o diretório `Ventoy/Ventoy2Disk` e execute:
 
-Ventoy2Disk/Ventoy2Disk/resource.h — Constantes dos novos controles (IDC_STATIC_TIP_INSTALL, IDC_STATIC_TIP_UPDATE, IDC_STATIC_TIP_PARTSTYLE).
+```bash
+msbuild Ventoy2Disk.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+```
 
-Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.rc — Inclusão dos ícones ? (LTEXT com SS_NOTIFY) na janela principal IDD_DIALOG1.
+### 3.2. Localização do executável compilado
 
-Ventoy2Disk/Ventoy2Disk/WinDialog.c — Inicialização da janela TOOLTIPS_CLASS e registro dos balões no WM_INITDIALOG.
+Após a compilação bem-sucedida, o executável estará disponível no diretório de saída:
 
-Pelo terminal (dentro do repositório clonado):
-Para listar exatamente os arquivos modificados ou visualizar as alterações linha a linha:
+```text
+Ventoy/Ventoy2Disk/x64/Release/Ventoy2Disk_X64.exe
+```
 
-Bash
+Esse é o arquivo que deverá substituir o executável original da versão oficial.
+
+## 4. Substituição do executável e execução
+
+Com o executável compilado em mãos, siga os procedimentos abaixo:
+
+1. Acesse o diretório onde o pacote oficial do Ventoy 1.1.18 foi extraído.
+2. Localize o arquivo original `Ventoy2Disk_X64.exe`.
+3. Faça uma cópia de segurança do executável original, caso queira restaurá-lo posteriormente.
+4. Copie o executável recém-compilado para esse diretório, substituindo o arquivo original.
+5. Execute o arquivo `Ventoy2Disk_X64.exe` a partir do diretório da versão oficial.
+
+> **Atenção:** Substitua somente o executável `Ventoy2Disk_X64.exe`. Não remova nem altere os demais diretórios do pacote original, como `boot/`, `ventoy/` e `plugin/`, pois eles são necessários para o funcionamento adequado do programa.
+
+### 4.1. Verificação da intervenção
+
+Com o programa aberto, posicione o cursor do mouse sobre os ícones de interrogação (`?`) localizados ao lado dos seguintes controles:
+
+- **Instalar:** apresenta informações explicativas sobre a operação de instalação;
+- **Atualizar:** apresenta informações explicativas sobre a operação de atualização;
+- **Estilo de Partição (MBR/GPT):** apresenta informações sobre os estilos de particionamento disponíveis.
+
+Os balões explicativos deverão aparecer automaticamente quando o cursor permanecer sobre os respectivos ícones.
+
+## 5. Inspeção das alterações
+
+Caso deseje consultar individualmente os arquivos modificados pela intervenção, acesse os links abaixo:
+
+| Arquivo | Descrição |
+| :--- | :--- |
+| [`resource.h`](https://github.com/pimenteldavinci/Ventoy/blob/feat/ui/Ventoy2Disk/Ventoy2Disk/resource.h) | Declaração das constantes dos novos controles (`IDC_STATIC_TIP_INSTALL`, `IDC_STATIC_TIP_UPDATE` e `IDC_STATIC_TIP_PARTSTYLE`). |
+| [`Ventoy2Disk.rc`](https://github.com/pimenteldavinci/Ventoy/blob/feat/ui/Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.rc) | Inclusão dos ícones de interrogação (`?`) na janela principal, utilizando controles `LTEXT` com `SS_NOTIFY`. |
+| [`WinDialog.c`](https://github.com/pimenteldavinci/Ventoy/blob/feat/ui/Ventoy2Disk/Ventoy2Disk/WinDialog.c) | Inicialização da janela `TOOLTIPS_CLASS` e registro dos balões explicativos durante a mensagem `WM_INITDIALOG`. |
+
+### 5.1. Pelo terminal
+
+Dentro do repositório clonado, execute os seguintes comandos para consultar os arquivos modificados e visualizar as alterações:
+
+```bash
+# Lista os arquivos modificados em relação ao commit de referência
 git diff --name-only e2a6664~1 HEAD
+
+# Exibe as alterações introduzidas pelo commit
 git show e2a6664
+```
+
+## 6. Solução de problemas
+
+Caso ocorram problemas durante a compilação ou execução, verifique os seguintes pontos:
+
+| Problema | Possível solução |
+| :--- | :--- |
+| Erro durante a compilação | Verifique se o Visual Studio possui a carga de trabalho **Desenvolvimento para desktop com C++** e o Windows SDK instalados. |
+| Executável não encontrado | Verifique se a compilação foi concluída com sucesso e se a configuração e a plataforma selecionadas correspondem ao caminho de saída utilizado. |
+| Programa não inicia corretamente | Verifique se o executável compilado está no diretório da versão oficial do Ventoy, junto às pastas auxiliares necessárias. |
+| Balões explicativos não aparecem | Verifique se o executável utilizado é o compilado a partir da branch `feat/ui` e se os arquivos modificados foram incluídos na compilação. |
+
+---
+
+**Nota:** Esta intervenção é experimental e foi desenvolvida sobre o Ventoy 1.1.18. Para reproduzir os resultados, recomenda-se utilizar a mesma versão do código-fonte e do pacote oficial.
