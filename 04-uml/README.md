@@ -45,12 +45,13 @@ necessárias para que o instalador reconheça a mídia virtual para ser instalad
 
 Além disso, essa parte pode ser retrata no código-fonte do diretório (**/GRUB2/MOD_SRC/grub-2.04/grub-core/ventoy/ (nos arquivos** ***ventoy_cmd.c, ventoy_linux.c e ventoy_windows.c***), que demostra o processo de encadeamento da inicialização após a escolha do usuário. A partir dela, o Ventoy verifica o tipo do sistema operaional detectando na ISO para seguir caminhos distintos de execução, preparando as parâmetros de kernel e mosntagem em sistemas Linux (***ventoy_linux.c***) ou para o carregamento específico de sistemas Windows (***ventoy_windows.c***), antes de iniciar o instalador.
 
+<p align="center">
 <img width="686" height="760" alt="image" src="https://github.com/user-attachments/assets/d6017957-9754-4fa1-a924-6fdfc0d91e38" />
 <br>
   <strong>Fonte:</strong> Elaborado pelos autores, 2026.
 </p>
 
-
+<p align="center"> 
 <img width="639" height="354" alt="image" src="https://github.com/user-attachments/assets/310c3e21-fb02-4bbb-9ae7-c8ba5ccedb57" />
 <br>
   <strong>Fonte:</strong> Elaborado pelos autores, 2026.
