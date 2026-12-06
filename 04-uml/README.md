@@ -17,7 +17,10 @@ Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/3ebe4821-3d83-412e-b696-74c420c86421" />
 </p>
 
-## Diagrama de Pacote
+## 4.2 Diagrama de Classe
+
+
+## 4.3 Diagrama de Pacote
 <p align="center">
 <img width="600" height="350" alt="diag2-pacotes" src="https://github.com/user-attachments/assets/c74e17d1-faea-49ce-b45d-1a490579d54e" />
 <br>
@@ -33,7 +36,7 @@ Tal dependência também pode ser identificada no código-fonte (**Ventoy2Disk/V
 <img width="632" height="176" alt="image" src="https://github.com/user-attachments/assets/27bb3913-218f-41cc-861e-97b1a1e4f882" />
 </p>
 
-## Diagrama de Atividades
+## 4.4 Diagrama de Atividades
 <p align="center">
 <img width="550" height="750" alt="diag3-atv" src="https://github.com/user-attachments/assets/d5662b68-3f59-4931-8d98-99b548784b46" />
 <br>
