@@ -34,3 +34,9 @@ Tal dependência também pode ser identificada no código-fonte (**Ventoy2Disk/V
   <strong>Fonte:</strong> Elaborado pelos autores, 2026.
 </p>
 
+O diagrama representa o fluxo operacional do técnico de suporte desde a inicialização do computador pelo pendrive até o carregamento do instalador do sistema operacional escolhido (Debian ou Windows, no caso da história). O núcleo do Ventoy mapeia a imagem ISO selecionada e aplica as ligações 
+necessárias para que o instalador reconheça a mídia virtual para ser instalada em ambiente offline.
+
+Além disso, essa parte pode ser retrata no código-fonte (**GRUB2/grub-core/ventoy/Ventoy/ventoy_chain.c, na função ventoy_chain_boot**), demostra o processo de encdeamento da inicialização após a escolha do usuário. A partir dela, o Ventoy faz o mapeamento os dados da imagem na memória e prepara os parâmetro a depender do tipo de sistema detectado (Linux ou Windows), transferindo o controle de execução para o instalador correspondente.
+
+
