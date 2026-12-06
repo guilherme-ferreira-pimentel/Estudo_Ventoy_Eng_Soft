@@ -44,10 +44,11 @@ cd Ventoy/Ventoy2Disk
 ### 3. Compilar o Ventoy2Disk.exe
 Pelo terminal (Developer Command Prompt for VS 2022)
 ```bash
-msbuild Ventoy2Disk.sln /p:Configuration=Release /p:Platform=x64
+msbuild Ventoy2Disk.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
 ```
 Ou pela interface do Visual Studio: abra o arquivo Ventoy2Disk.sln, selecione a configuração Release (x64 ou Win32) na barra superior e pressione Ctrl + Shift + B (Build Solution).
 
-### 4. Testar os tooltips
- * Execute o binário Ventoy2Disk.exe gerado na pasta de saída (Release/).
- * Na janela principal do programa, posicione o cursor do mouse sobre os ícones ? ao lado dos controles Instalar, Atualizar e do indicador de Estilo de Partição (MBR/GPT) para visualizar os balões explicativos.
+### 4. Substituir o executável na release oficial e testar
+ * Localize o binário recém-compilado na pasta de saída (Ventoy2Disk\x64\Release\Ventoy2Disk_X64.exe).
+ * Copie esse Ventoy2Disk.exe e cole-o dentro da pasta extraída da release oficial (ventoy-1.1.18\). O binário depende das pastas boot/ e ventoy/ desse diretório para carregar a interface e os idiomas.
+ * Execute o Ventoy2Disk_X64.exe a partir dessa pasta e posicione o cursor do mouse sobre os ícones ? ao lado dos controles Instalar, Atualizar e do indicador de Estilo de Partição (MBR/GPT) para visualizar os balões explicativos.
