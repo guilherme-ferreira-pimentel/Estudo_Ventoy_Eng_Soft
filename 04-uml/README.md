@@ -12,7 +12,7 @@ O diagrama representa a integração entre o sistema Ventoy e o Sistema Operacio
 
 Essa integração também pode ser identificada no código-fonte (**Ventoy2Disk/Ventoy2Disk/DiskService.c], linhas 46 a 57**), que demonstra que o instalador não realiza diretamente as operações sobre o dispositivo, mas utiliza interfaces nativas disponibilizadas pelo Sistema Operacional. No Windows, por exemplo, é utilizada a função DISK_CleanDisk para receber o identificador da unidade e atribui a limpeza das partições internas do próprio Windows.
 
-**Localização através do caminho listado a cima para exemplificar no código:**
+**Demonstração da localização no código-fonte utilizando do caminho listado acima para exemplificar :**
 <p align="centro">
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/3ebe4821-3d83-412e-b696-74c420c86421" />
 </p>
@@ -28,7 +28,10 @@ O diagrama de pacotes representa a organização da estrutura do Ventoy em módu
 
 Tal dependência também pode ser identificada no código-fonte (**Ventoy2Disk/Ventoy2Disk/Ventoy2Disk.h, na definição de caminhos de arquivos**), na definição demostra que o instalador não gera arquivos de boot do zero, no entanto realiza a busca de binários já prontos dentro da pasta de instalação.  Por exemplo, a utilização de constantes VENTOY_FILE_BOOT_IMG, VENTOY_FILE_CORE_IMG e VENTOY_FILE_DISK_IMG para localizar essas ISOs na base e realizar a gravação na unidade USB.]
 
+**Demonstração da localização no código-fonte utilizando do caminho listado acima para exemplificar :**
+<p align="center">
 <img width="632" height="176" alt="image" src="https://github.com/user-attachments/assets/27bb3913-218f-41cc-861e-97b1a1e4f882" />
+</p>
 
 ## Diagrama de Atividades
 <p align="center">
