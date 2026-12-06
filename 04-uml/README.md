@@ -1,5 +1,7 @@
 # 4. UML e Compreensão do Sistema
 
+Este documento apresenta os diagramas da **Linguagem de Modelagem Unificada (UML)** utilizados para representar a arquitetura e o comportamento dinâmico do Ventoy, uma solução Open Source para inicialização de multiboot de imagens.
+
 ## 4.1 Diagrama de Contexto 
 <p align="center">
 <img width="600" height="350" alt="Diagrama de contexto Ventoy-2026-12-05-162409" src="https://github.com/user-attachments/assets/a055101e-7419-4e37-a133-d999f8f254c8" />
