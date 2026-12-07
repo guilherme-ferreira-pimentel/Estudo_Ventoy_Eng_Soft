@@ -29,7 +29,7 @@ Explorar o funcionamento interno do **Ventoy** como novos integrantes da equipe 
 
 ## Instruções para Execução da Intervenção
 
-A intervenção experimental, composta pela implementação de balões explicativos (*tooltips*) nativos da API Win32, está disponível no fork [pimenteldavinci/Ventoy](https://github.com/pimenteldavinci/Ventoy), na branch [`feat/ui`](https://github.com/pimenteldavinci/Ventoy/tree/feat/ui).
+A intervenção experimental, composta pela implementação de balões explicativos (*tooltips*) nativos da API Win32, está disponível no fork [pimenteldavinci/Ventoy](https://github.com/pimenteldavinci/Ventoy), na branch [`feat/ui`](https://github.com/guilherme-ferreira-pimentel/Ventoy/tree/feat(ui)).
 
 As modificações foram realizadas nos seguintes arquivos:
 
