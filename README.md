@@ -105,7 +105,7 @@ Esse é o arquivo que deverá substituir o executável original da versão ofici
 
 Com o executável compilado em mãos, siga os procedimentos abaixo:
 
-1. Acesse o diretório onde o pacote oficial do Ventoy 1.1.18 foi extraído.
+1. Acesse o diretório onde o pacote oficial do Ventoy 1.1.18 foi extraído (para encontrar a pasta onde se localiza o .exe, execute no terminal: `%USERPROFILE%\Ventoy\Ventoy2Disk\x64\Release`).
 2. Localize o arquivo original `Ventoy2Disk_X64.exe`.
 3. Faça uma cópia de segurança do executável original, caso queira restaurá-lo posteriormente.
 4. Copie o executável recém-compilado para esse diretório, substituindo o arquivo original.
